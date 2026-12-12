@@ -56,22 +56,34 @@ SOONG_CONFIG_NAMESPACES += qtiaudio
 
 # Add supported variables to qtiaudio config
 SOONG_CONFIG_qtiaudio += \
+    feature_agm_hidl \
     feature_ext_amplifier \
     feature_extended_compress_format \
     feature_gef_support \
     feature_gki \
     feature_hal_v7 \
     feature_instance_id \
+    feature_pal_hidl \
     feature_sound_trigger
 
 # Set default values for qtiaudio config
+SOONG_CONFIG_qtiaudio_feature_agm_hidl ?= false
 SOONG_CONFIG_qtiaudio_feature_ext_amplifier ?= false
 SOONG_CONFIG_qtiaudio_feature_extended_compress_format ?= false
 SOONG_CONFIG_qtiaudio_feature_gef_support ?= false
 SOONG_CONFIG_qtiaudio_feature_gki ?= false
 SOONG_CONFIG_qtiaudio_feature_hal_v7 ?= false
 SOONG_CONFIG_qtiaudio_feature_instance_id ?= false
+SOONG_CONFIG_qtiaudio_feature_pal_hidl ?= false
 SOONG_CONFIG_qtiaudio_feature_sound_trigger ?= false
+
+ifeq ($(AUDIO_FEATURE_ENABLED_AGM_HIDL),true)
+    SOONG_CONFIG_qtiaudio_feature_agm_hidl := true
+endif
+
+ifeq ($(AUDIO_FEATURE_ENABLED_PAL_HIDL),true)
+    SOONG_CONFIG_qtiaudio_feature_pal_hidl := true
+endif
 
 ifeq ($(AUDIO_FEATURE_ENABLED_EXT_AMPLIFIER),true)
     SOONG_CONFIG_qtiaudio_feature_ext_amplifier := true
